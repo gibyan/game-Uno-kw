@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#101522"><title>Kartu Rusuh</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="app">
+<header><div class="brand"><span class="brand-icon">✦</span><div><b>KARTU RUSUH</b><small>MAIN BARENG, RUSUH BARENG</small></div></div><span class="online"><i></i> ONLINE</span></header>
+<section id="lobby" class="panel lobby"><div class="hero"><div class="eyebrow">CARD BATTLE • 2–6 PEMAIN</div><h1>Siap bikin<br><em>kerusuhan?</em></h1><p>Undang teman, susun strategi, dan jadi yang pertama menghabiskan kartu.</p><div class="hero-cards"><span class="mini red">7</span><span class="mini blue">↻</span><span class="mini yellow">+2</span><span class="mini green">W</span></div></div>
+<div class="join-box"><label>NAMA PEMAIN</label><input id="name" maxlength="16" placeholder="Nama kamu" value="Pemain"><button id="create" class="primary">BUAT ROOM <b>→</b></button><div class="or">ATAU GABUNG ROOM TEMAN</div><div class="join-row"><input id="roomCode" maxlength="6" placeholder="KODE ROOM"><button id="join" class="secondary">GABUNG</button></div><p id="lobbyError" class="error"></p></div></section>
+<section id="waiting" class="panel waiting hidden"><div class="eyebrow">ROOM KAMU</div><h2>Undang temanmu</h2><div class="room-code" id="codeDisplay">------</div><button id="copy" class="secondary">SALIN KODE</button><div id="waitingPlayers" class="players"></div><p class="muted">Bagikan kode room ke teman. Minimal 2 pemain.</p><button id="start" class="primary">MULAI GAME <b>→</b></button><button id="leave" class="text-button">Keluar room</button><p id="waitError" class="error"></p></section>
+<section id="game" class="hidden">
+<div class="game-top"><div><span class="eyebrow">ROOM <b id="gameCode"></b></span><div id="turnText" class="turn-text">Menunggu…</div></div><button id="copyGame" class="icon-button" aria-label="Salin kode">▢</button></div>
+<div id="opponents" class="opponents"></div>
+<div class="table-area"><div class="table-glow"></div><div class="pile-label">KARTU TERAKHIR</div><div class="piles"><div id="drawPile" class="card back pile-card">✦</div><div id="topCard" class="card pile-card"></div></div><div id="chosen" class="chosen"></div></div>
+<div id="notice" class="notice">Selamat bermain!</div>
+<div class="hand-head"><b>KARTU KAMU <span id="handCount">0</span></b><span>Ketuk kartu untuk mainkan</span></div><div id="hand" class="hand"></div>
+<div class="actions"><button id="draw" class="secondary">＋ AMBIL KARTU</button><button id="sound" class="icon-button">♫</button></div>
+</section>
+<div id="colorModal" class="modal hidden"><div class="modal-box"><h3>Pilih warna</h3><p>Warna apa selanjutnya?</p><div class="colors"><button data-color="red" class="red"></button><button data-color="blue" class="blue"></button><button data-color="green" class="green"></button><button data-color="yellow" class="yellow"></button></div></div></div>
+<div id="winModal" class="modal hidden"><div class="modal-box"><div class="trophy">🏆</div><h2 id="winnerText">Kamu menang!</h2><p>Permainan selesai.</p><button id="backLobby" class="primary">KEMBALI KE LOBBY</button></div></div>
+<div id="toast" class="toast"></div><footer>⚡ Ringan untuk HP • Koneksi real-time</footer>
+</main><script src="/socket.io/socket.io.js"></script><script src="app.js"></script></body></html>
